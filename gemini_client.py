@@ -6,12 +6,9 @@ fails, it returns None and the app falls back to retrieval-only
 answers -- the bot never guesses.
 
 The key comes from the GEMINI_API_KEY environment variable only.
-Never hardcode a key, never write one into a file, never ask the
-user to paste one into the app.
 
-Model: gemini-3.5-flash-lite by default (free tier, higher quota
-than gemini-3.8-flash, which hit the 429 limit on 2026-11-27).
-Change it with the GEMINI_MODEL environment variable.
+
+Model: gemini-3.5-flash-lite by default 
 """
 
 import json

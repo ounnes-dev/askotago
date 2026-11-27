@@ -1,7 +1,7 @@
 """
 Python replacements for the Prolog rules in university.pl.
 
-Prepared 2026-11-07. The facts live in otago.db.
+The facts live in otago.db.
 Each function below does what one Prolog rule did, but as a plain
 Python function over the SQLite database instead of a Prolog query.
 No new facts are invented here: every answer comes from otago.db,
@@ -15,8 +15,7 @@ The two rules that did real work (not just lookups):
     answered "Is today in an exam period?" by comparing today with
     the exam_period facts. That date comparison now lives here.
 
-Run it with:  python rules.py
-It self-tests the answers the old bot was tested on.
+
 """
 
 import json
