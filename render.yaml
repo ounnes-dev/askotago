@@ -1,4 +1,4 @@
-# One-click deploy on Render.com (free plan): New > Blueprint > pick this repo.
+
 services:
   - type: web
     name: askotago
@@ -9,4 +9,4 @@ services:
     healthCheckPath: /healthz
     envVars:
       - key: GEMINI_API_KEY
-        sync: false   # paste your key in the Render dashboard, never in code
+        sync: false   
