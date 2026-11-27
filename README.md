@@ -64,22 +64,4 @@ University of Otago marks are in `static/img/`: the gold tohu
 the coat of arms (favicon). Do not recolour, crop or stretch them.
 The map is OpenStreetMap, centred on the Clocktower building.
 
-### Put it online (any phone, anywhere)
 
-Free option: push this folder to GitHub, then on render.com choose
-New > Blueprint and pick the repo (`render.yaml` is included). Add
-`GEMINI_API_KEY` in the Render dashboard. Keep it at one worker:
-chat memory is held in the server process.
-
-## Tests
-
-```bash
-python test_server.py      # web pages + API checks
-python test_retrieval.py   # retrieval + date + fallback checks
-                           # prints "Evaluation: X/Y passed" for the
-                           # professor-style questions in the report
-python rules.py            # the Python versions of the old Prolog rules
-```
-
-70 retrieval tests pass, including the 15-question evaluation
-(15/15), and all web tests pass.
