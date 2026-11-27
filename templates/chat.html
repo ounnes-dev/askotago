@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Chat — AskOtago</title>
+  <meta name="theme-color" content="#060d87">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/chat.css">
+  <script>try{var t=localStorage.getItem("askotago-theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="chat-body">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="AskOtago home">
+      <img src="/static/img/otago-tohu.svg" alt="" width="28" height="28">AskOtago
+    </a>
+    <nav aria-label="Chat tools">
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Open key dates and tools" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="hide-sm" href="/">University home</a>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side" id="side" aria-label="Key dates and tools">
+    <div class="side-inner">
+      <h2>Key dates</h2>
+      <div class="kd" id="kd"><p class="muted">Loading…</p></div>
+
+      <h2>Jump to a topic</h2>
+      <div class="topic-list">
+        <button type="button" data-ask="How do I apply to Otago?">Applying</button>
+        <button type="button" data-ask="When are the Semester 2 2027 exams?">Exam dates</button>
+        <button type="button" data-ask="What is the cheapest college?">Colleges and fees</button>
+        <button type="button" data-ask="How many books can I borrow?">Library</button>
+        <button type="button" data-ask="How do I contact IT support?">IT support</button>
+        <button type="button" data-ask="What clubs can I join?">Clubs</button>
+      </div>
+
+      <h2>This chat</h2>
+      <div class="tools">
+        <button type="button" id="newChat">New conversation</button>
+        <a id="exportBtn" href="#" role="button">Export as text</a>
+      </div>
+      <p class="muted small">Need a person? <a href="mailto:university@otago.ac.nz">university@otago.ac.nz</a> · 0800 80 80 98</p>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="chat" id="chat">
+    <div class="scroll" id="scroll" role="log" aria-live="polite" aria-label="Conversation">
+      <div class="thread" id="thread"></div>
+    </div>
+    <button class="to-bottom" id="toBottom" type="button" hidden aria-label="Jump to the latest message">&#8595; Latest</button>
+    <div class="composer-wrap">
+      <div class="sugs" id="sugs" aria-label="Suggested questions"></div>
+      <form class="composer" id="form" autocomplete="off">
+        <label for="input" class="sr">Your question</label>
+        <textarea id="input" rows="1" maxlength="500" placeholder="Ask about fees, exams, the library…" enterkeyhint="send"></textarea>
+        <button class="send" id="send" type="submit" aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </form>
+      <p class="fine">AskOtago answers from a checked database and can be wrong. Confirm important details with the university.</p>
+    </div>
+  </main>
+</div>
+<script src="/static/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# One-click deploy on Render.com (free plan): New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: askotago
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --bind 0.0.0.0:$PORT --workers 1 --threads 8
+    healthCheckPath: /healthz
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false   # paste your key in the Render dashboard, never in code

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AskOtago — Student information for the University of Otago</title>
+  <meta name="description" content="Fees, exam dates, accommodation, the library and how to apply at the University of Otago. Ask AskOtago and get an answer in seconds.">
+  <meta name="theme-color" content="#060d87">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("askotago-theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+{% macro mark() %}<img src="/static/img/otago-tohu.svg" alt="" width="28" height="28">{% endmacro %}
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">{{ mark() }}AskOtago<small>University of Otago</small></a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="#topics">Topics</a>
+      <a class="hide-sm" href="#costs">Costs</a>
+      <a class="hide-sm" href="#apply">Applying</a>
+      <a class="hide-sm" href="#map">Map</a>
+      <button class="icon-btn" id="theme" aria-label="Switch light or dark mode" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="cta" href="/chat">Ask a question</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Everything about studying at Otago, one question away.</h1>
+      <p class="lede">Fees, exam dates, colleges, the library and how to apply — answered from {{ d.fact_count }} facts checked against the University of Otago website.</p>
+      <form class="ask" action="/chat" method="get" role="search">
+        <label for="q" class="sr" style="position:absolute;left:-9999px">Your question</label>
+        <input id="q" name="q" type="text" placeholder="Ask about fees, exams, colleges…" autocomplete="off" maxlength="500">
+        <button class="btn btn-gold" type="submit">Ask</button>
+      </form>
+      <div class="chips" aria-label="Example questions">
+        <a class="chip" href="/chat?q=When%20are%20the%20Semester%201%202027%20exams%3F">When are the Semester 1 2027 exams?</a>
+        <a class="chip" href="/chat?q=How%20much%20will%20a%20year%20at%20Otago%20cost%20me%3F">What does a year cost?</a>
+        <a class="chip" href="/chat?q=Compare%20Carrington%20and%20Aquinas">Compare Carrington and Aquinas</a>
+        <a class="chip" href="/chat?q=How%20do%20I%20apply%20as%20an%20international%20student%3F">How do I apply?</a>
+      </div>
+    </div>
+
+    <aside class="arch" aria-label="Live key dates">
+      {% set kd = d.keydates %}
+      {% if kd.exam %}
+        <div class="k">Next exams · {{ kd.exam.label }}</div>
+        {% if kd.exam.days_until > 0 %}
+          <div class="big gold" data-count="{{ kd.exam.days_until }}">{{ kd.exam.days_until }}</div>
+          <div class="sub">days to go<br>{{ kd.exam.start }} – {{ kd.exam.end }}</div>
+        {% else %}
+          <div class="big gold">Now</div>
+          <div class="sub">Exams are on until {{ kd.exam.end }}</div>
+        {% endif %}
+      {% endif %}
+      {% if kd.deadline %}
+        <hr>
+        <div class="k">Next application deadline · {{ kd.deadline.label }}</div>
+        <div class="big" data-count="{{ kd.deadline.days_until }}">{{ kd.deadline.days_until }}</div>
+        <div class="sub">days to go<br>{{ kd.deadline.date }}</div>
+      {% endif %}
+      <span class="status">{{ "Exams are on today" if kd.in_exam_period else "No exams today" }}</span>
+    </aside>
+  </div>
+</section>
+
+<section class="block" id="topics">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2>Ask about what you need to know</h2>
+      <p class="lede">Pick a topic to start, or type your own question in the chat.</p>
+    </div>
+    <div class="topics" data-stagger>
+      {% set topics = [
+        ("Admissions and applying", "Entry requirements, English tests, deadlines and how to apply.", "How do I apply to Otago?", "M4 19V6l8-3 8 3v13M9 19v-5h6v5M4 19h16"),
+        ("Exams and special consideration", "Exam periods for each semester and what to do if you miss one.", "How do I apply for special consideration?", "M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"),
+        ("Colleges and accommodation", "2027 fees for " ~ d.colleges|length ~ " colleges, entry fees and how to contact the office.", "How much is Studholme College?", "M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"),
+        ("Library", "Loan limits, loan periods, group study rooms and contacts.", "How many books can I borrow?", "M5 4h5a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM19 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"),
+        ("IT, Wi-Fi and student accounts", "Logging in, the student portal, printing and the IT service desk.", "How do I connect to the Wi-Fi?", "M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"),
+        ("Student life", "Over " ~ d.clubs ~ " clubs, campus parking and student bus discounts.", "What clubs can I join?", "M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM4 21c0-4 3.6-6 8-6s8 2 8 6"),
+      ] %}
+      {% for title, blurb, q, path in topics %}
+      <a class="topic" href="/chat?q={{ q|urlencode }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ path }}"/></svg>
+        <div><b>{{ title }}</b><span>{{ blurb }}</span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="costs">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head" data-reveal>
+        <h2>College fees for 2027</h2>
+        <p class="lede">Accommodation fee for the year, lowest first. Four colleges also have an entry fee of NZD {{ "{:,}".format(d.entry_fee) }}.</p>
+      </div>
+      {% set top = d.colleges|map(attribute=1)|max %}{% set top_min = d.colleges|map(attribute=1)|min %}
+      <ul class="fee-list" data-stagger>
+        {% for name, fee in d.colleges %}
+        <li data-reveal{% if fee == top_min %} class="min"{% endif %}><span>{{ name }}</span><span class="bar"><i style="--w:{{ (fee / top * 100)|round(1) }}%"></i></span><b>NZD {{ "{:,}".format(fee) }}</b></li>
+        {% endfor %}
+      </ul>
+      <p class="note">Fees are as listed in the knowledge base. Tuition is not included.</p>
+    </div>
+    <div class="cost" data-reveal>
+      {% set f = 22651 %}
+      <h3>A year at Carrington College</h3>
+      <dl>
+        <div><dt>Accommodation fee</dt><dd>NZD {{ "{:,}".format(f) }}</dd></div>
+        <div><dt>Entry fee</dt><dd>NZD {{ "{:,}".format(d.entry_fee) }}</dd></div>
+        <div><dt>Living costs ({{ d.living_weeks }} weeks)</dt><dd>NZD {{ "{:,}".format(d.living_min) }}–{{ "{:,}".format(d.living_max) }}</dd></div>
+      </dl>
+      <div class="total">NZD {{ "{:,}".format(f + d.entry_fee + d.living_min) }}–{{ "{:,}".format(f + d.entry_fee + d.living_max) }}</div>
+      <a class="btn btn-gold" href="/chat?q={{ 'How much will a year at Otago cost me?'|urlencode }}">Work out my own year</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="apply">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2>Applying as an undergraduate</h2>
+      <p class="lede">The basics, so you know where you stand before you apply.</p>
+    </div>
+    <div class="facts" data-stagger>
+      <div class="fact" data-reveal><b><span data-count="{{ d.min_age }}">{{ d.min_age }}</span>+</b><span>Minimum age at entry</span></div>
+      <div class="fact" data-reveal><b>IELTS {{ d.ielts[0] }}</b><span>Overall, with no band below {{ d.ielts[1] }}</span></div>
+      <div class="fact" data-reveal><b>1 May</b><span>Applications open for Semester 1 and 2</span></div>
+      <div class="fact" data-reveal><b><span data-count="{{ d.clubs }}">{{ d.clubs }}</span>+</b><span>Clubs and societies through OUSA</span></div>
+    </div>
+    <p style="margin-top:28px"><a class="btn btn-line" style="color:var(--blue)" href="/chat?q={{ 'Check my eligibility'|urlencode }}">Check whether I'm eligible</a></p>
+  </div>
+</section>
+
+{# ---------- campus: photos or illustration, then the map ---------- #}
+<section class="banner" id="campus" aria-label="The campus">
+  <div class="banner-media" id="bannerMedia">
+    {% if d.photos %}
+      <img src="{{ d.photos[0].src }}" alt="{{ d.photos[0].title }}" loading="lazy" decoding="async">
+    {% else %}
+      <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the Clocktower building and Dunedin hills">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060d87"/><stop offset="1" stop-color="#1a4fc4"/></linearGradient>
+          <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4660"/><stop offset="1" stop-color="#18334b"/></linearGradient>
+        </defs>
+        <rect width="1200" height="520" fill="url(#sky)"/>
+        <circle cx="930" cy="120" r="46" fill="#f4b142" opacity=".9"/>
+        <path d="M0 360 Q150 270 320 340 T640 320 T960 300 T1200 330 V520 H0z" fill="#12304a"/>
+        <path d="M0 420 Q200 350 420 410 T820 400 T1200 410 V520 H0z" fill="#0e2840"/>
+        <g fill="url(#stone)" stroke="#3d6283" stroke-width="2">
+          <rect x="250" y="300" width="700" height="150"/>
+          <rect x="560" y="120" width="80" height="330"/>
+          <path d="M560 120 L600 50 L640 120z"/>
+          <rect x="250" y="276" width="90" height="174"/><path d="M250 276 L295 226 L340 276z"/>
+          <rect x="860" y="276" width="90" height="174"/><path d="M860 276 L905 226 L950 276z"/>
+        </g>
+        <circle cx="600" cy="170" r="22" fill="#fafbfc"/><path d="M600 170 V156 M600 170 L610 176" stroke="#060d87" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#f4b142" opacity=".5">
+          {% for x in range(300, 900, 70) %}{% if x < 540 or x > 640 %}<path d="M{{ x }} 420 V350 a18 18 0 0 1 36 0 V420z"/>{% endif %}{% endfor %}
+          <path d="M582 420 V350 a18 18 0 0 1 36 0 V420z"/>
+          <path d="M590 250 V225 a10 10 0 0 1 20 0 V250z"/>
+        </g>
+        <rect y="450" width="1200" height="70" fill="#0a1d30"/>
+      </svg>
+    {% endif %}
+  </div>
+  <div class="banner-text wrap" data-reveal>
+    <h2>Studying in Dunedin</h2>
+    <p class="lede">The University of Otago's main campus sits in the middle of Dunedin, on the east coast of New Zealand's South Island.</p>
+    {% if d.photos %}<p style="margin-top:10px;font-size:13px;color:#d3e2f0">Photo: {{ d.photos[0].title }} · {{ d.photos[0].author }}{% if d.photos[0].license %}, {{ d.photos[0].license }}{% endif %}</p>{% endif %}
+  </div>
+</section>
+
+{% if d.photos|length > 1 %}
+<section class="block" id="gallery">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Around the campus</h2></div>
+    <div class="gallery" data-stagger>
+      {% for p in d.photos[1:] %}
+      <figure data-reveal>
+        <img src="{{ p.src }}" alt="{{ p.title }}" loading="lazy" decoding="async">
+        <figcaption>{{ p.title }}{% if p.author %} · {{ p.author }}{% endif %}{% if p.license %}, {% if p.license_url %}<a href="{{ p.license_url }}" rel="noopener">{{ p.license }}</a>{% else %}{{ p.license }}{% endif %}{% endif %}{% if p.source %} · <a href="{{ p.source }}" rel="noopener">source</a>{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="block alt" id="map">
+  <div class="wrap split-map">
+    <div data-reveal>
+      <div class="sec-head">
+        <h2>Find the campus</h2>
+        <p class="lede">The {{ d.campus.place }} is the university's best-known landmark.</p>
+      </div>
+      <address class="addr">University of Otago<br>{{ d.campus.address }}<br>New Zealand</address>
+      <ul class="getting">
+        <li><b>{{ "{:,}".format(d.parking) }}</b> parking spaces on campus</li>
+        <li>{{ "No free university shuttle" if not d.shuttle else "Free university shuttle" }}</li>
+        <li>{{ "Student discount on bus fares" if d.bus_discount else "No student bus discount" }}</li>
+      </ul>
+      <p class="actions">
+        <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination={{ d.campus.lat }},{{ d.campus.lon }}" rel="noopener" target="_blank">Get directions</a>
+        <a class="btn btn-line" style="color:var(--blue)" href="/chat?q={{ 'Is there a shuttle bus?'|urlencode }}">Ask about getting around</a>
+      </p>
+    </div>
+    <div class="map-frame" data-reveal>
+      <iframe title="Map showing the University of Otago in Dunedin" loading="lazy" referrerpolicy="no-referrer"
+        src="https://www.openstreetmap.org/export/embed.html?bbox={{ d.campus.lon - 0.012 }}%2C{{ d.campus.lat - 0.0055 }}%2C{{ d.campus.lon + 0.012 }}%2C{{ d.campus.lat + 0.0055 }}&amp;layer=mapnik&amp;marker={{ d.campus.lat }}%2C{{ d.campus.lon }}"></iframe>
+      <a class="map-link" href="https://www.openstreetmap.org/?mlat={{ d.campus.lat }}&amp;mlon={{ d.campus.lon }}#map=16/{{ d.campus.lat }}/{{ d.campus.lon }}" rel="noopener" target="_blank">Open larger map · © OpenStreetMap contributors</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>How AskOtago answers</h2></div>
+    <div class="trust" data-stagger>
+      <div><h3>From checked facts</h3><p>Every answer starts from a fact in the Otago database: fees, dates and contacts, each one checked against the university website.</p></div>
+      <div><h3>No guessing</h3><p>If there is no fact for your question, AskOtago says so and points you to the university's help desk instead of making something up.</p></div>
+      <div><h3>Ask in your own words</h3><p>Type your question however you would phrase it — typos and follow-ups included — and AskOtago will work out what you mean.</p></div>
+    </div>
+    <p style="margin-top:36px"><a class="btn btn-gold" href="/chat">Start chatting</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <h3>AskOtago</h3>
+      <p><span style="background:#fff;border-radius:10px;padding:8px 10px;display:inline-block"><img src="/static/img/otago-logo-2024.svg" alt="University of Otago — Ōtākou Whakaihu Waka" style="height:34px;display:block"></span></p>
+      <p>A student-built information assistant for the {{ d.name }} in Dunedin, New Zealand.</p>
+    </div>
+    <div>
+      <h3>Contact the university</h3>
+      <p><a href="mailto:{{ d.ask_email }}">{{ d.ask_email }}</a><br>{{ d.ask_nz }} (in NZ)<br>{{ d.ask_intl }} (international)</p>
+    </div>
+    <div>
+      <h3>Official site</h3>
+      <p><a href="{{ d.website }}" rel="noopener">{{ d.website|replace("https://", "") }}</a></p>
+    </div>
+    <p class="legal">AskOtago is an independent university project and is not run by the University of Otago. For decisions about enrolment, fees or visas, confirm with the university.</p>
+  </div>
+</footer>
+
+
+<script src="/static/landing.js" defer></script>
+</body>
+</html>
