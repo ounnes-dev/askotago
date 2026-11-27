@@ -2,7 +2,7 @@
 
 A Flask website: a landing page about studying at Otago, and a chatbot
 that answers questions about admissions, exams, accommodation, the
-library, IT support and student life. Deadline: 30 November 2026.
+library, IT support and student life. 
 
 ## How it works
 
